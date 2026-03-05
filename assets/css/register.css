@@ -1,0 +1,18 @@
+body.authentication-bg {
+    background: #f3f4f6;
+}
+
+.card {
+    border-radius: 15px;
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.1);
+}
+
+h5.text-primary {
+    font-weight: 600;
+    color: #0069d9 !important;
+}
+
+.btn-primary {
+    border-radius: 30px;
+    padding: 10px 20px;
+}

@@ -1,0 +1,90 @@
+#!C:\Python310\python.exe
+import cgi
+import cgitb
+import mysql.connector
+cgitb.enable()
+
+print("Content-Type: text/html\n")
+
+mytr_html=""
+mydb=mysql.connector.connect(host="localhost",user="root",password='',database="company_tpo")
+mycursor=mydb.cursor(dictionary=True)
+query="select * from testimonial"
+mycursor.execute(query)
+myresult=mycursor.fetchall()
+
+for x in myresult:
+    mytr_html+=f'''
+    <tr>
+    <td> <a href="testimonialdelete.py?testimonial_id={x['testimonial_id']}"><button>Delete</button></a></td>
+    <td> <a href="testimonialedit.py?testimonial_id={x['testimonial_id']}"><button>Edit</button></a></td>
+        <th>{x['testimonial_id']}</th>
+        <th>{x['alumni_id']}</th>
+        <th>{x['message']}</th>
+        <th>{x['created_at']}</th>
+        <th>{x['status']}</th>
+      </tr>
+    '''
+import header
+
+print(f'''
+<div class="main-content">
+
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- start page title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">Comapany Table</h4>
+
+                                    <div class="page-title-right">
+                                         
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <!-- end page title -->
+                        
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+        
+                                        <h4 class="card-title">Company List</h4>
+                                         
+        
+                                        <table id="datatable" class="table table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                                            <thead>
+                                            <tr>
+                                                <th>Delete</th>
+                                                <th>Edit</th>
+                                                <th>Testimonial ID</th>
+                                                <th>Alumni ID </th>
+                                                <th>Message</th>
+                                                <thCreated At</th>
+                                                <th>Status</th>
+                                            </tr>
+                                            </thead>
+                                               
+        
+                                            <tbody>
+                                                {
+                                                     mytr_html
+                                                 }
+                                            </tbody>
+                                        </table>
+        
+                                    </div>
+                                </div>
+                            </div> <!-- end col -->
+                        </div> <!-- end row -->
+         
+
+                    </div> <!-- container-fluid -->
+                </div>
+                <!-- End Page-content -->
+''')
+import footer
